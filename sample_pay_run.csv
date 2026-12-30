@@ -1,0 +1,7 @@
+employee_id,name,classification,employment_type,age,week_start,weekday_hours,saturday_hours,sunday_hours,weekday_paid,saturday_paid,sunday_paid
+D001,Demo Full-timer,level_1_year_1,full_time,30,2026-07-06,38,0,0,1024.70,0,0
+D002,Demo Casual No Loading,level_1_year_1,casual,25,2026-07-06,20,0,0,539.40,0,0
+D003,Demo Flat Weekend,level_3,part_time,41,2026-07-06,15,5,4,466.65,155.55,124.44
+D004,Demo Casual Sunday,level_2_year_1,casual,33,2026-07-06,0,0,6,0,0,397.56
+D005,Demo Junior,level_1_year_1,casual,19,2026-07-06,12,0,0,300.00,0,0
+D006,Demo Short Sunday,level_4,part_time,50,2026-07-06,20,0,2,653.40,0,130.68

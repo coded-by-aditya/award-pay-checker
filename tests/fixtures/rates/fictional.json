@@ -1,0 +1,34 @@
+{
+  "award_code": "TEST",
+  "award_name": "Fictional Test Award",
+  "fictional": true,
+  "effective_from": "2026-07-01",
+  "recheck_from": "2027-07-01",
+  "source": {
+    "title": "Invented for tests. Not real pay rates.",
+    "url": "https://example.com/",
+    "consolidated_to": "2026-01-01",
+    "retrieved": "2026-01-01",
+    "sha256": "none"
+  },
+  "adult_from_age": { "value": "30", "text": "Test adult age", "clause": "T1", "page": 1 },
+  "weekly_hours": { "value": "40", "text": "Test full week", "clause": "T2", "page": 1 },
+  "minimum_hours_casual": { "value": "2", "text": "Test casual minimum", "clause": "T3", "page": 1 },
+  "minimum_hours_sunday": { "value": "5", "text": "Test Sunday minimum", "clause": "T4", "page": 1 },
+  "casual_loading": { "value": "33.3", "text": "Test casual loading", "clause": "T5", "page": 2 },
+  "penalties": {
+    "weekday": { "value": "100", "text": "Test weekday", "clause": "T6", "page": 2 },
+    "saturday": { "value": "110", "text": "Test Saturday", "clause": "T7", "page": 2 },
+    "sunday": { "value": "120", "text": "Test Sunday", "clause": "T8", "page": 2 }
+  },
+  "base_rates": {
+    "test_level_1": {
+      "name": "Test Level 1",
+      "weekly": "399.00",
+      "hourly": "10.00",
+      "clause": "T9",
+      "page": 3,
+      "effective_from": "2026-07-01"
+    }
+  }
+}

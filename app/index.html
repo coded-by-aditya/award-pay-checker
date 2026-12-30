@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award pay-rate checker (demo)</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9de, #3a4048); --bad: light-dark(#a4262c, #ff9a9e); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .notice { border: 1px solid var(--line); padding: .6rem .9rem; margin: 1rem 0; }
+  .fictional { border-color: var(--bad); font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.25rem 0; }
+  button { font: inherit; padding: .45rem .9rem; cursor: pointer; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .underpaid, .error { color: var(--bad); font-weight: 600; }
+  code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>Award pay-rate checker</h1>
+<p>Checks a pay run against award minimums, for adults who aren't shiftworkers.</p>
+<p>Use one row per employee per weekly pay period, and enter ordinary hours only. The checker can't tell if hours you enter were really overtime.</p>
+<p class="notice">Demo only. Not legal or payroll advice. Use fake data. Nothing you upload is stored.</p>
+<div id="rates"></div>
+
+<div class="controls">
+  <label for="file">Pay run (CSV)</label>
+  <input type="file" id="file" accept=".csv,text/csv">
+  <button id="check">Check pay run</button>
+  <button id="export" disabled>Export report</button>
+</div>
+<div id="message" role="status"></div>
+<div id="results" class="scroll"></div>
+<details>
+  <summary>CSV columns</summary>
+  <p><code id="columns"></code></p>
+  <p>Classifications: <code id="classes"></code></p>
+</details>
+
+<script>
+const $ = id => document.getElementById(id);
+// Uploaded text only ever goes in as textContent, so it can't become HTML
+const el = (tag, text = "", cls = "") =>
+  Object.assign(document.createElement(tag), { textContent: text, className: cls });
+const labels = { ok: "OK", underpaid: "Underpaid", not_checked: "Not checked" };
+let checked = null;
+
+async function send(path, file) {
+  const res = await fetch(path, { method: "POST", headers: { "content-type": "text/csv" }, body: file });
+  if (!res.ok) throw new Error((await res.json()).error);
+  return res;
+}
+const fail = e => $("message").replaceChildren(el("p", e.message, "error"));
+
+function show(data) {
+  const c = data.counts;
+  $("message").replaceChildren(el("p",
+    `${c.underpaid} underpaid, ${c.ok} OK, ${c.not_checked} not checked. Total shortfall $${data.total_shortfall}.`));
+  const table = el("table"), head = table.createTHead().insertRow(), body = table.createTBody();
+  for (const h of ["Employee", "Week", "Result", "Why"]) head.append(el("th", h));
+  head.append(el("th", "Shortfall", "num"));
+  for (const r of data.rows) {
+    const row = body.insertRow(), why = el("td");
+    if (r.reason) why.append(el("div", r.reason));
+    for (const f of r.findings) why.append(el("div",
+      `${f.day_type}: ${f.working} = $${f.minimum_pay}, paid $${f.paid}, short $${f.shortfall}. ${f.rule}`));
+    row.append(el("td", `${r.name} (${r.employee_id})`), el("td", r.week_start),
+      el("td", labels[r.status], r.status), why,
+      el("td", r.status === "not_checked" ? "" : `$${r.shortfall}`, "num"));
+  }
+  $("results").replaceChildren(table);
+}
+
+$("file").onchange = () => {
+  checked = null;
+  $("export").disabled = true;
+  $("results").replaceChildren();
+  $("message").replaceChildren();
+};
+$("check").onclick = async () => {
+  const file = $("file").files[0];
+  if (!file) return fail(new Error("Choose a CSV file first."));
+  try {
+    show(await (await send("/api/check", file)).json());
+    checked = file;
+    $("export").disabled = false;
+  } catch (e) { fail(e); }
+};
+$("export").onclick = async () => {
+  try {
+    const link = el("a");
+    link.href = URL.createObjectURL(await (await send("/api/report", checked)).blob());
+    link.download = "pay-check-report.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  } catch (e) { fail(e); }
+};
+
+fetch("/api/about").then(r => r.json()).then(about => {
+  $("columns").textContent = about.columns.join(", ");
+  if (!about.rates.length)
+    $("rates").append(el("p", "No award rates are loaded, so nothing can be checked.", "notice fictional"));
+  for (const r of about.rates) {
+    $("classes").textContent = Object.keys(r.classifications).join(", ");
+    const p = el("p", r.fictional ? "FICTIONAL TEST RATES. " : "", r.fictional ? "notice fictional" : "");
+    p.append(`${r.award}, effective ${r.effective_from}. `);
+    if (!r.fictional)
+      p.append("Source: ", Object.assign(el("a", r.source.title), { href: r.source.url, rel: "noreferrer" }));
+    $("rates").append(p);
+  }
+}).catch(fail);
+</script>
+</body>
+</html>

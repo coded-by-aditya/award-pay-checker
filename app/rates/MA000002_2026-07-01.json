@@ -1,0 +1,146 @@
+{
+  "award_code": "MA000002",
+  "award_name": "Clerks - Private Sector Award 2020",
+  "fictional": false,
+  "effective_from": "2026-07-01",
+  "recheck_from": "2027-07-01",
+  "source": {
+    "title": "Fair Work Commission consolidated award, to 26 October 2026 (PR815538)",
+    "url": "https://www.fwc.gov.au/documents/modern_awards/pdf/ma000002.pdf",
+    "consolidated_to": "2026-10-26",
+    "retrieved": "2026-12-30",
+    "sha256": "e5f5cae977774675dd5fd2ab0d94de7c634385c63e47e347b1cdac41f1120a6d"
+  },
+  "adult_from_age": {
+    "value": "21",
+    "text": "Adult rates apply from 21 years of age",
+    "clause": "16.1",
+    "page": 21
+  },
+  "weekly_hours": {
+    "value": "38",
+    "text": "Maximum ordinary hours a week, on average",
+    "clause": "13.2(a)",
+    "page": 16
+  },
+  "minimum_hours_casual": {
+    "value": "3",
+    "text": "a casual must be paid for at least 3 hours each engagement",
+    "clause": "11.4",
+    "page": 15
+  },
+  "minimum_hours_sunday": {
+    "value": "4",
+    "text": "Sunday ordinary hours carry at least 4 hours' pay",
+    "clause": "24.3(c)",
+    "page": 38
+  },
+  "casual_loading": {
+    "value": "25",
+    "text": "25% casual loading",
+    "clause": "11.1",
+    "page": 15
+  },
+  "penalties": {
+    "weekday": {
+      "value": "100",
+      "text": "100% of the minimum hourly rate",
+      "clause": "16.1",
+      "page": 21
+    },
+    "saturday": {
+      "value": "125",
+      "text": "125% of the minimum hourly rate on Saturday",
+      "clause": "24.2",
+      "page": 37
+    },
+    "sunday": {
+      "value": "200",
+      "text": "200% of the minimum hourly rate on Sunday",
+      "clause": "24.3(b)",
+      "page": 37
+    }
+  },
+  "base_rates": {
+    "level_1_year_1": {
+      "name": "Level 1, Year 1",
+      "weekly": "1024.70",
+      "hourly": "26.97",
+      "clause": "16.1, Table 3",
+      "page": 21,
+      "effective_from": "2026-07-01"
+    },
+    "level_1_year_2": {
+      "name": "Level 1, Year 2",
+      "weekly": "1073.10",
+      "hourly": "28.24",
+      "clause": "16.1, Table 3",
+      "page": 21,
+      "effective_from": "2026-07-01"
+    },
+    "level_1_year_3": {
+      "name": "Level 1, Year 3",
+      "weekly": "1106.20",
+      "hourly": "29.11",
+      "clause": "16.1, Table 3",
+      "page": 21,
+      "effective_from": "2026-07-01"
+    },
+    "level_2_year_1": {
+      "name": "Level 2, Year 1",
+      "weekly": "1119.10",
+      "hourly": "29.45",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    },
+    "level_2_year_2": {
+      "name": "Level 2, Year 2",
+      "weekly": "1139.90",
+      "hourly": "30.00",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    },
+    "level_3": {
+      "name": "Level 3",
+      "weekly": "1182.10",
+      "hourly": "31.11",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    },
+    "call_centre_principal": {
+      "name": "Call centre principal customer contact specialist",
+      "weekly": "1190.40",
+      "hourly": "31.33",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    },
+    "level_4": {
+      "name": "Level 4",
+      "weekly": "1241.40",
+      "hourly": "32.67",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    },
+    "level_5": {
+      "name": "Level 5",
+      "weekly": "1291.80",
+      "hourly": "33.99",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    },
+    "call_centre_technical": {
+      "name": "Call centre technical associate",
+      "weekly": "1415.10",
+      "hourly": "37.24",
+      "clause": "16.1, Table 3",
+      "page": 22,
+      "effective_from": "2026-07-01"
+    }
+  }
+}

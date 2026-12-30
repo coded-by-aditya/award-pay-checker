@@ -1,0 +1,8 @@
+# Every rule skipped here is one that nobody will be warned about.
+# Give a reason for each.
+skip-check:
+  - CKV_AWS_18   # S3 access logging: needs a second bucket just for logs
+  - CKV_AWS_144  # S3 cross-region replication: doubles cost
+  - CKV_AWS_145  # S3 KMS encryption: S3 already encrypts with AES256 by default
+  - CKV2_AWS_61  # S3 lifecycle rules: depends on the use case
+  - CKV2_AWS_62  # S3 event notifications: a feature, not a safety control

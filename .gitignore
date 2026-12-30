@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# May hold secrets
+*.tfvars
+.env
+
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/

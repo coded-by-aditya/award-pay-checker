@@ -1,0 +1,7 @@
+employee_id,name,classification,employment_type,age,week_start,weekday_hours,saturday_hours,sunday_hours,weekday_paid,saturday_paid,sunday_paid
+F001,Fake Paid Correctly,test_level_1,full_time,40,2026-07-06,40,0,0,399.00,0,0
+F002,Fake Short Sunday,test_level_1,part_time,35,2026-07-06,20,0,5,200.00,0,50.00
+F003,Fake Casual,test_level_1,casual,52,2026-07-06,7.5,4,0,99.97,57.32,0
+F004,Fake Junior,test_level_1,casual,17,2026-07-06,10,0,0,50.00,0,0
+F005,Fake Long Week,test_level_1,full_time,44,2026-07-06,45,0,0,450.00,0,0
+F006,Fake Old Week,test_level_1,full_time,44,2026-06-29,40,0,0,399.00,0,0
