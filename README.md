@@ -1,4 +1,4 @@
-# Award pay-rate checker
+# award-pay-checker
 
 A demo that checks a pay run against the minimum rates in the Clerks - Private
 Sector Award 2020 (MA000002). **Not legal or payroll advice. Use fake data only.**
