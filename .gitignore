@@ -10,3 +10,10 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ruff_cache/
+
+# Never commit the award PDF or a real pay run. Fake CSVs are listed by name.
+*.pdf
+*.csv
+*.xlsx
+!/sample_pay_run.csv
+!/tests/fixtures/*.csv

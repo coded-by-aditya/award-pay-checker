@@ -7,9 +7,11 @@ dependencies = [] # standard library only, so the Lambda package is just app/
 
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
+checkov = ["checkov==3.4.20"] # use this, not Homebrew: that build is missing rules
 
 [tool.uv]
 package = false
+conflicts = [[{ group = "dev" }, { group = "checkov" }]] # they need different "packaging" versions
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
